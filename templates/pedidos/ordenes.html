@@ -1,0 +1,272 @@
+{% extends "layout.html" %}
+{% block container %}
+{% import "_macros.html" as macros %}
+
+<div class="bg-blue-200 p-2 rounded-lg shadow-md">
+
+    <!-- 🔹 FORMULARIO SUPERIOR -->
+    <form method="POST" class="space-y-6">
+          {{ form.csrf_token }}
+
+        <!-- Datos cliente -->
+        <div class="grid grid-cols-3 gap-6">
+            <div>
+                {{ macros.campoNuevo(
+                            form.nombre,
+                            "block w-full px-3 py-2 text-gray-900 bg-white border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500",
+                            readonly=detalle|default(false)
+                ) }}
+            </div>
+
+            <div>
+                 {{ macros.campoNuevo(
+                            form.direccion,
+                            "block w-full px-3 py-2 text-gray-900 bg-white border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500",
+                            readonly=detalle|default(false)
+                ) }}
+            </div>
+                    
+            <div class="-space-x-px shadow-xs rounded-base">
+                
+                <div class="flex items-center">
+               
+                <button id="dropdown-phone-button" data-dropdown-toggle="dropdown-phone" type="button"
+                    class="inline-flex items-center shrink-0 z-10 text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-fg-brand focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-s-base text-sm px-4 py-2.5 focus:outline-none">
+
+                    <!-- Bandera México -->
+                    <svg class="w-4 h-4 me-1.5" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="6" height="18" fill="#006847"/>
+                        <rect x="6" width="6" height="18" fill="#FFFFFF"/>
+                        <rect x="12" width="6" height="18" fill="#CE1126"/>
+                    </svg>
+                    +52
+                    <svg class="w-4 h-4 ms-1.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-width="2" d="m19 9-7 7-7-7"/>
+                    </svg>
+                </button>
+    
+                <div id="dropdown-phone" class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-54">
+                    <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdown-phone-button">
+                        <li>
+                            <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">
+
+                                <!-- Bandera México -->
+                                <svg class="w-4 h-4 me-1.5" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="6" height="18" fill="#006847"/>
+                                    <rect x="6" width="6" height="18" fill="#FFFFFF"/>
+                                    <rect x="12" width="6" height="18" fill="#CE1126"/>
+                                </svg>
+
+                                México (+52)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="relative w-full">
+                    {{ macros.campoNuevo(
+                        form.telefono,
+                        "w-full px-3 py-2 text-gray-900 bg-white border border-gray-300 rounded-lg"
+                    ) }}
+                    <!-- <input type="phone" id="phone-input" name="telefono" class="w-full z-20 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-e-base focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand block w-full px-3 py-2.5 placeholder:text-body" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890" required /> -->
+                </div>
+
+                </div>
+            </div>        
+        
+        </div>
+
+        <!-- Opciones -->
+        <div class="grid grid-cols-3 gap-6">
+
+            <!-- Tamaño -->
+            <div class="border p-4 rounded bg-blue-100">
+         {{ form.tamanio.label }} {{ form.tamanio() }}
+            </div>
+
+            <!-- Ingredientes -->
+            <div class="border p-4 rounded bg-blue-100 flex">
+                    <label for="quantity-input" class="block mb-2 text-sm font-medium text-gray-900">
+                        Ingredientes:
+                    </label>
+                {{ form.ingredientes() }}
+            </div>
+
+        </div>
+        <div class="grid grid-cols-3 gap-6">
+          
+            <div>
+                    <label for="quantity-input" class="block mb-2 text-sm font-medium text-gray-900">
+                        Cantidad de Pizzas:
+                    </label>
+
+                    <div class="relative flex items-center max-w-[9rem]">
+                        <button type="button"
+                            data-input-counter-decrement="quantity-input"
+                            class="bg-gray-100 border border-gray-300 rounded-l-lg p-3 hover:bg-gray-200">
+                            
+                            <svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 2">
+                                <path stroke="currentColor" stroke-width="1" d="M1 1h16"/>
+                            </svg>
+
+                        </button>
+                    
+                        <input type="number"
+                            id="quantity-input"
+                            name="cantidadPizzas"
+                            data-input-counter
+                            class="bg-gray-50 border-x-0 border-gray-300 h-10 text-center w-full"
+                            value="1">
+
+                        <button type="button"
+                            data-input-counter-increment="quantity-input"
+                            class="bg-gray-100 border border-gray-300 rounded-r-lg p-3 hover:bg-gray-200">
+
+                            <svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
+                                <path stroke="currentColor" stroke-width="2" d="M9 1v16M1 9h16"/>
+                            </svg>
+
+                        </button>
+                    </div>
+
+                </div> 
+            <!-- Botón -->
+            <div class="flex items-end">
+                <button type="submit"
+                    class="bg-blue-600 text-white px-4 py-2 rounded w-full">
+                    Agregar
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- 🔹 PARTE INFERIOR -->
+    <div class="grid grid-cols-2 gap-6 mt-6">
+
+        <!-- Tabla -->
+        <div class="bg-white p-4 rounded shadow">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th>Tamaño</th>
+                        <th>Ingredientes</th>
+                        <th>No. Pizzas</th>
+                        <th>Subtotal</th>
+                        <th>Acciones</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pizza in carrito %}
+                    <tr>
+                        <td>{{ pizza.tamanio }}</td>
+                        <td>{{ pizza.ingredientes | join(', ') }}</td>
+                        <td>{{ pizza.cantidad }}</td>
+                        <td>${{ pizza.subtotal }}</td>
+                        <td>
+                            <a href="{{ url_for('quitar', index=loop.index0) }}"
+                                class="bg-red-500 text-white px-2 py-1 rounded flex justify-center">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor">
+
+                                        <path fill-rule="evenodd"
+                                        d="M6 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm6-1a1 1 0 10-2 0v6a1 1 0 102 0V7z"
+                                        clip-rule="evenodd"/>
+
+                                        <path fill-rule="evenodd"
+                                        d="M4 5a1 1 0 011-1h3V3a1 1 0 112 0v1h3a1 1 0 011 1v1H4V5zm1 3h10l-.867 9.142A2 2 0 0112.138 19H7.862a2 2 0 01-1.995-1.858L5 8z"
+                                        clip-rule="evenodd"/>
+                                    </svg>
+                                </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="flex justify-between mt-4">
+
+                <form action="{{ url_for('cancelar') }}" method="POST">
+                    {{ form.csrf_token }}
+                    <button class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700">
+                        Cancelar
+                    </button>
+                </form>
+
+                <form action="{{ url_for('terminar') }}" method="POST">
+                    {{ form.csrf_token }}
+                    <button class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">
+                        Terminar
+                    </button>
+                </form>
+            </div>
+
+          
+        </div>
+
+        <!-- Ventas -->
+<div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
+
+    <h5 class="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8">
+        Ventas del día
+    </h5>
+
+    <!-- 🔥 CONTENEDOR CON SCROLL -->
+    <div class="relative overflow-y-auto max-h-64 overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+
+        <table class="w-full text-sm text-left text-body">
+            <thead class="text-sm text-body bg-neutral-secondary-medium border-b border-default-medium sticky top-0">
+                <tr>
+                    <th class="px-6 py-3 font-medium">Cliente</th>
+                    <th class="px-6 py-3 font-medium">Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for nombre,total in ventas %}
+                <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-100 transition">
+                    
+                    <td class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                        {{ nombre }}
+                    </td>
+
+                    <td class="px-6 py-4 text-green-600 font-semibold">
+                        ${{ total}}
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- 🔥 TOTAL DINÁMICO -->
+    <hr class="my-3">
+
+    <p class="font-bold text-right text-lg">
+        Total: ${{ total_dia }}
+    </p>
+
+    <!-- 🔥 BOTÓN -->
+    <div class="flex justify-end mt-4">
+        <a href="{{ url_for('reportes.consultas') }}"
+           class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 flex items-center gap-2">
+            
+            Reportes de venta
+            
+            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/>
+            </svg>
+        </a>
+    </div>
+
+</div>
+
+    </div>
+</div>
+
+{% endblock %}

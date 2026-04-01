@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<div class="max-w-5xl mx-auto mt-10 p-6">
+
+    <h1 class="text-2xl font-bold mb-6">🍕 Detalle del Pedido</h1>
+
+    <!-- INFO GENERAL -->
+    <div class="bg-white shadow rounded-xl p-6 mb-6">
+        <p><strong>Cliente:</strong> {{ pedido.cliente.nombre }}</p>
+        <p><strong>Dirección:</strong> {{ pedido.cliente.direccion }}</p>
+        <p><strong>Teléfono:</strong> {{ pedido.cliente.telefono }}</p>
+        <p><strong>Fecha:</strong> {{ pedido.fecha }}</p>
+        <p class="text-green-600 font-bold text-lg">
+            Total: ${{ pedido.total }}
+        </p>
+    </div>
+
+    <!-- TABLA -->
+    <div class="bg-white shadow rounded-xl p-6">
+        <h2 class="text-lg font-semibold mb-4">Pizzas</h2>
+
+        <table class="w-full text-sm text-left text-gray-500">
+            <thead class="bg-gray-100 text-xs uppercase">
+                <tr>
+                    <th class="px-4 py-2">Tamaño</th>
+                    <th class="px-4 py-2">Ingredientes</th>
+                    <th class="px-4 py-2">Cantidad</th>
+                    <th class="px-4 py-2">Precio Unitario</th>
+                    <th class="px-4 py-2">Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for d in pedido.detalles %}
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-2">{{ d.pizza.tamano }}</td>
+                    <td class="px-4 py-2">{{ d.pizza.ingredientes }}</td>
+                    <td class="px-4 py-2">{{ d.cantidad }}</td>
+                    <td class="px-4 py-2">${{ d.pizza.precio }}</td>
+                    <td class="px-4 py-2 text-green-600 font-semibold">
+                        ${{ d.subtotal }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- BOTÓN -->
+    <div class="mt-6">
+        <a href="{{ url_for('reportes.consultar') }}"
+           class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">
+            ⬅ Volver
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

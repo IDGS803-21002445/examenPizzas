@@ -1,0 +1,40 @@
+<!-- #ETIQUETAS QUE REUTILIZA EL CÓDIGO 
+ 
+En Flask nos podemos ahorrar lineas de código optimizando lo con macro
+
+Crearemos un maro 
+-->
+{%macro datos(name,placeholder="", type="text")%}
+    <div class="mb-3">
+            <label class="form-check-label">{{name}}</label>
+            <input for="{{name}}" class="form-control" type="{{type}}" id="{{name}}" name="{{name}}"
+            placeholder="{{placeholder}}">
+    </div>
+{%endmacro%}
+
+
+{% macro campoNuevo(field, clase="", readonly=False) %}
+
+    <label class="block mb-2 text-sm font-medium text-gray-900">
+    {{ field.label }}
+    </label>
+
+    {% if readonly %}
+    {{ field(class=clase, readonly=true) }}
+    {% else %}
+    {{ field(class=clase) }}
+    {% endif %}
+
+    {% if field.errors %}
+        {% for error in field.errors %}
+            <p class="text-red-500 text-sm">{{ error }}</p>
+        {% endfor %}
+    {% endif %}
+
+{% endmacro %}
+
+<!-- Este macro fue modificado el 10/03/2026 
+ para agregar el readonly y así utilizar los formularios para agregar, editar y detalle que es para lo que usamos el atributo readonly -->
+<!--  -macro 
+    endif 
+ endmacro  -->

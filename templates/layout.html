@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowbite Flask</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='dist/output.css')}}">
+
+</head>
+
+<body>
+    {% set bp = request.blueprint %}
+    <div class="flex items-center justify-center min-h-scree">
+
+        <!-- {%with messages=get_flashed_messages()%}
+            {%if messages%}
+                {%for message in messages%}
+                    <div class="alert alert-success">
+                        {{message}}
+                    </div>
+                {%endfor%}
+
+            {%endif%}
+        {%endwith%} -->
+        {%- with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="fixed top-5 right-5 z-50 space-y-2">
+                {% for category, message in messages %}
+                    
+                    <div class="
+                    px-4 py-3 rounded-lg shadow-lg text-white
+                    {% if category == 'success' %} bg-green-500
+                    {% elif category == 'warning' %} bg-yellow-500
+                    {% elif category == 'error' %} bg-red-500
+                    {% else %} bg-blue-500 {% endif %}
+                    ">
+                    {{ message }}
+                    </div>
+
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block container%}  
+        {% endblock %}
+       
+    </div>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+
+</html>

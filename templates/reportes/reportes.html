@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+{% block container %}
+{% import "_macros.html" as macros %}
+
+<div class="max-w-6xl mx-auto mt-10 p-6">
+
+    <div class="mb-6 text-center">
+        <h1 class="text-3xl font-bold text-gray-800">📊 Reporte de Ventas</h1>
+        <p class="text-gray-500">Consulta ventas por mes o día</p>
+    </div>
+    <div class="flex justify-end mb-4">
+        <a href="{{ url_for('ordenar') }}"
+        class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-medium text-sm px-5 py-2.5 rounded-lg transition shadow">
+            
+            🍕 Ir a Órdenes
+        </a>
+    </div>
+    <div class="bg-white shadow-lg rounded-2xl p-6 mb-8">
+
+        <form method="POST" action="{{url_for('reportes.consultar')}}" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {{ form.hidden_tag() }}
+
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    Mes
+                </label>
+                {{ form.mes(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg w-full p-2.5 focus:ring-blue-500 focus:border-blue-500") }}
+            </div>
+
+            <div>
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    Día (opcional)
+                </label>
+                {{ form.dia(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg w-full p-2.5 focus:ring-blue-500 focus:border-blue-500") }}
+            </div>
+
+            <div class="flex items-end">
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg text-sm px-5 py-2.5 transition">
+                    🔍 Consultar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    {% if ventas %}
+    <div class="bg-white shadow-lg rounded-2xl p-6">
+
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-semibold text-gray-800">Resultados</h2>
+            <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-lg">
+                Total: ${{ total }}
+            </span>
+        </div>
+
+        <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+            <table class="w-full text-sm text-left text-gray-500">
+
+                <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                    <tr>
+                        <th class="px-6 py-3">Cliente</th>
+                        <th class="px-6 py-3">Total</th>
+                        <th class="px-6 py-3">Fecha</th>
+                        <th class="px-6 py-3">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for v in ventas %}
+                    <tr class="bg-white border-b hover:bg-gray-50 transition">
+
+                        <td class="px-6 py-4 font-medium text-gray-900">
+                            {{ v.cliente.nombre }}
+                        </td>                
+
+                        <td class="px-6 py-4 text-green-600 font-semibold">
+                            ${{ v.total }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {{ v.fecha }}
+                        </td>
+         
+                        <td>
+                            <a href="{{ url_for('reportes.detalle_pedido', id=v.id_pedido) }}"
+                            class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
+                            Ver detalle
+                            </a>
+                        </td>   
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    {% else %}
+        <div class="bg-yellow-100 text-yellow-800 p-4 rounded-lg text-center shadow">
+            No hay ventas para los filtros seleccionados
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
